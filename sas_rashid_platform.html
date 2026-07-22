@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAS.RASHID</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{background:linear-gradient(135deg,#0a0e27,#1a1030);color:#fff;font-family:'Segoe UI',Tahoma,sans-serif;line-height:1.6}
+        .container{max-width:1200px;margin:0 auto;padding:20px}
+        .header{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:2px solid #d4af37;flex-wrap:wrap;gap:10px}
+        .logo h1{color:#d4af37;font-size:26px}
+        .logo p{font-size:12px;color:#a855f7}
+        .nav{display:flex;gap:8px;flex-wrap:wrap}
+        .nav a,.nav button{color:#fff;text-decoration:none;padding:8px 14px;border-radius:25px;background:transparent;border:none;cursor:pointer;font-size:13px}
+        .nav a:hover,.nav a.active{background:#d4af37;color:#0a0e27}
+        .nav .admin-btn{background:#a855f7;padding:8px 18px;border-radius:25px}
+        .nav .admin-btn:hover{background:#7c3aed}
+        .nav .auth-btn{background:#10b981;padding:8px 18px;border-radius:25px}
+        .page{display:none;margin-top:20px}
+        .page.active{display:block}
+        .hero{text-align:center;padding:40px 20px;background:rgba(168,85,247,0.08);border-radius:25px;border:1px solid rgba(168,85,247,0.2);margin-bottom:20px}
+        .hero h2{font-size:36px}
+        .hero h2 span{color:#d4af37}
+        .hero p{color:#ccc;font-size:16px;max-width:600px;margin:0 auto 15px}
+        .btn{padding:10px 25px;border:none;border-radius:30px;font-weight:bold;cursor:pointer;background:linear-gradient(135deg,#d4af37,#b8941f);color:#0a0e27}
+        .btn:hover{transform:scale(1.03)}
+        .section-title{font-size:24px;color:#d4af37;margin:25px 0 12px;border-right:4px solid #d4af37;padding-right:12px}
+        .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-bottom:25px}
+        .card{background:rgba(15,23,42,0.9);border-radius:14px;padding:18px;border:1px solid #2d3748;transition:0.3s}
+        .card:hover{border-color:#d4af37;transform:translateY(-3px)}
+        .card .icon{font-size:36px;text-align:center}
+        .card h3{font-size:17px;text-align:center}
+        .card .desc{color:#94a3b8;font-size:13px;text-align:center}
+        .card .price{font-size:20px;color:#d4af37;text-align:center;font-weight:bold}
+        .card .btn{width:100%;padding:8px;border-radius:8px;font-weight:bold;cursor:pointer}
+        .form-box{background:rgba(15,23,42,0.8);padding:20px;border-radius:14px;border:1px solid #2d3748;max-width:550px;margin:0 auto}
+        .form-group{margin-bottom:12px}
+        .form-group label{display:block;font-size:13px;color:#ccc}
+        .form-group input,.form-group select,.form-group textarea{width:100%;padding:8px 10px;background:#1e293b;border:1px solid #334155;border-radius:8px;color:#fff;font-size:14px}
+        .form-box .btn{width:100%;padding:10px;border-radius:8px;font-weight:bold;cursor:pointer}
+        .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:1000;justify-content:center;align-items:center}
+        .modal-content{background:#0f172a;border-radius:16px;padding:25px;max-width:480px;width:92%;border:1px solid #d4af37;max-height:90vh;overflow-y:auto}
+        .modal-content .close{float:left;cursor:pointer;font-size:24px;color:#f87171}
+        .badge{display:inline-block;padding:3px 10px;border-radius:15px;font-size:11px;font-weight:bold}
+        .badge-free{background:#1e293b;color:#94a3b8}
+        .badge-premium{background:#d4af37;color:#0a0e27}
+        .badge-approved{background:#10b981;color:#fff}
+        .badge-pending{background:#fbbf24;color:#0a0e27}
+        .console{background:#000;border-left:3px solid #10b981;padding:10px 14px;border-radius:8px;color:#10b981;font-family:monospace;font-size:12px;max-height:120px;overflow-y:auto;margin-top:15px}
+        .footer{text-align:center;padding:20px;margin-top:30px;border-top:1px solid #2d3748;color:#64748b;font-size:13px}
+        .contact-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+        .contact-item{background:#1e293b;padding:8px 16px;border-radius:10px;border:1px solid #334155}
+        .contact-item a{color:#d4af37;text-decoration:none;font-size:13px}
+        .loading{text-align:center;padding:15px;background:rgba(168,85,247,0.1);border-radius:10px;display:none}
+        .preview-frame{width:100%;height:350px;border:1px solid #2d3748;border-radius:10px;display:none}
+        .code-hidden{color:#94a3b8;font-size:11px;text-align:center;padding:8px;background:#1e293b;border-radius:6px;margin-top:8px}
+        .btn-download{background:#10b981;color:#fff;border:none;padding:6px 16px;border-radius:6px;cursor:pointer}
+        .btn-download-purple{background:#a855f7;color:#fff;border:none;padding:6px 16px;border-radius:6px;cursor:pointer}
+        .plan-box{background:rgba(16,185,129,0.05);border:1px solid #10b981;border-radius:10px;padding:12px;margin-bottom:12px}
+        .plan-box .stat{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+        .plan-box .stat-item{text-align:center;flex:1;min-width:60px}
+        .plan-box .stat-item .num{font-size:20px;font-weight:bold;color:#d4af37}
+        .plan-box .stat-item .label{font-size:11px;color:#94a3b8}
+        .progress-bar{background:#1e293b;border-radius:6px;height:5px;overflow:hidden;margin-top:8px}
+        .progress-bar .fill{height:100%;background:linear-gradient(90deg,#d4af37,#a855f7);border-radius:6px;transition:width 0.5s}
+        .api-box{background:rgba(251,191,36,0.05);border:1px solid #fbbf24;border-radius:10px;padding:12px;margin-bottom:12px}
+        .api-box .api-input{display:flex;gap:8px;flex-wrap:wrap}
+        .api-box .api-input input{flex:1;min-width:150px;padding:8px;background:#1e293b;border:1px solid #334155;border-radius:6px;color:#fff}
+        .api-box .api-input button{background:#fbbf24;color:#0a0e27;border:none;padding:8px 14px;border-radius:6px;cursor:pointer}
+        .api-status{font-size:11px;margin-top:4px}
+        .api-status.success{color:#10b981}
+        .api-status.error{color:#f87171}
+        .api-status.info{color:#fbbf24}
+        .drop-zone{border:2px dashed #334155;border-radius:10px;padding:20px;text-align:center;cursor:pointer;margin-bottom:10px;transition:0.3s}
+        .drop-zone:hover{border-color:#d4af37;background:rgba(212,175,55,0.05)}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+        @media(max-width:700px){.header{flex-direction:column;text-align:center}.nav{justify-content:center}.hero h2{font-size:28px}.form-row{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <div class="header">
+        <div class="logo"><h1>SAS.RASHID</h1><p>خاوەن: شادمان ڕەشید</p></div>
+        <div class="nav">
+            <a href="#" class="active" onclick="showPage('home')">🏠 پێشەکی</a>
+            <a href="#" onclick="showPage('products')">📦 بەرهەمەکان</a>
+            <a href="#" onclick="showPage('developers')">💻 پەرەپێدەران</a>
+            <a href="#" onclick="showPage('contact')">📞 پەیوەندی</a>
+            <button class="admin-btn" onclick="showAdmin()">🔐 بەڕێوەبردن</button>
+            <button class="auth-btn" id="authBtn" onclick="toggleAuth()">🔑 چوونەژوورەوە</button>
+        </div>
+    </div>
+
+    <div id="home-page" class="page active">
+        <div class="hero">
+            <h2>بەخێربێیت بۆ <span>SAS.RASHID</span></h2>
+            <p>پلاتفۆرمی فرۆشتنی بەرهەمە دیجیتاڵییەکان</p>
+            <button class="btn" onclick="showPage('products')">🛒 بینینی بەرهەمەکان</button>
+        </div>
+        <div class="section-title">🔥 بەرهەمەکان</div>
+        <div class="grid" id="home-products"></div>
+    </div>
+
+    <div id="products-page" class="page">
+        <div class="section-title">📦 هەموو بەرهەمەکان</div>
+        <div class="grid" id="all-products"></div>
+    </div>
+
+    <div id="developers-page" class="page">
+        <div class="section-title">💻 پەرەپێدەران</div>
+        <div id="auth-area" style="max-width:450px;margin:0 auto 20px">
+            <div id="login-form" class="form-box">
+                <h3 style="color:#d4af37">🔑 چوونەژوورەوە</h3>
+                <div class="form-group"><label>ناوی بەکارهێنەر</label><input type="text" id="login-username"></div>
+                <div class="form-group"><label>نهێنیووشە</label><input type="password" id="login-password"></div>
+                <button class="btn" onclick="loginUser()">چوونەژوورەوە</button>
+                <p style="text-align:center;margin-top:8px;font-size:13px;color:#94a3b8">هەژمارت نییە؟ <a href="#" style="color:#d4af37" onclick="toggleAuthForm('register')">تۆمار بکە</a></p>
+            </div>
+            <div id="register-form" class="form-box" style="display:none">
+                <h3 style="color:#d4af37">📝 تۆمارکردن</h3>
+                <div class="form-group"><label>ناوی تەواو</label><input type="text" id="reg-fullname"></div>
+                <div class="form-group"><label>ناوی بەکارهێنەر</label><input type="text" id="reg-username"></div>
+                <div class="form-group"><label>ئیمەیڵ</label><input type="text" id="reg-email"></div>
+                <div class="form-group"><label>نهێنیووشە</label><input type="password" id="reg-password"></div>
+                <div class="form-group"><label>پلان</label>
+                    <select id="reg-plan"><option value="free">خۆڕایی</option><option value="premium">پێشکەوتوو - ٢٥٠٠٠ دینار/مانگ</option></select>
+                </div>
+                <button class="btn" onclick="registerUser()">✅ تۆمارکردن</button>
+                <p style="text-align:center;margin-top:8px;font-size:13px;color:#94a3b8">هەژمارت هەیە؟ <a href="#" style="color:#d4af37" onclick="toggleAuthForm('login')">چوونەژوورەوە</a></p>
+            </div>
+        </div>
+        <div id="dev-dashboard" style="display:none">
+            <div class="plan-box">
+                <div class="stat">
+                    <div class="stat-item"><div class="num" id="dev-display-name">-</div><div class="label">ناو</div></div>
+                    <div class="stat-item"><div class="num" id="dev-display-plan">خۆڕایی</div><div class="label">پلان</div></div>
+                    <div class="stat-item"><div class="num" id="dev-total-earnings">٠</div><div class="label">داهات</div></div>
+                    <div class="stat-item"><div class="num" id="today-products-count">٠</div><div class="label">ئەمڕۆ</div></div>
+                </div>
+                <div class="progress-bar"><div class="fill" id="daily-progress-bar" style="width:0%"></div></div>
+                <p id="daily-status" style="color:#94a3b8;font-size:11px;margin-top:4px">✅ ئەمڕۆ ٠ بەرهەم</p>
+            </div>
+
+            <div class="api-box">
+                <h4 style="color:#fbbf24">🔑 API Keyی Groq</h4>
+                <p style="color:#94a3b8;font-size:12px;"><a href="https://console.groq.com/keys" target="_blank" style="color:#d4af37;">وەرگرتن (خۆڕایی)</a></p>
+                <div class="api-input">
+                    <input type="password" id="api-key-input" placeholder="API Key">
+                    <button onclick="saveAPIKey()">💾 پاشەکەوت</button>
+                </div>
+                <p id="api-key-status" class="api-status info">تکایە API Key دابنێ</p>
+            </div>
+
+            <div class="form-box" style="border:2px solid #a855f7;max-width:100%">
+                <h3 style="color:#a855f7">🤖 دروستکردن بە AI</h3>
+                <div class="form-group"><label>پرۆمپت (بە کوردی)</label><textarea id="ai-prompt" style="height:60px" placeholder="بۆ نموونە: ئەپێکی تۆماری داهات"></textarea></div>
+                <div class="form-row">
+                    <div class="form-group"><label>زمان</label><select id="ai-language"><option>HTML/CSS/JS</option><option>Python</option><option>JavaScript</option><option>PHP</option></select></div>
+                    <div class="form-group"><label>نرخ</label><input type="number" id="ai-price" value="25000"></div>
+                </div>
+                <button class="btn" onclick="aiGenerateProduct()" style="background:#a855f7;color:#fff">🤖 دروستکردن</button>
+                <div id="ai-loading" class="loading"><span id="ai-status">⏳ چاوەڕوان...</span></div>
+                <div id="ai-result" style="display:none;margin-top:10px">
+                    <div style="background:rgba(16,185,129,0.1);border:1px solid #10b981;border-radius:10px;padding:12px;text-align:center">
+                        <p style="color:#10b981">✅ دروست کرا!</p>
+                        <button class="btn-download" onclick="downloadEncryptedProduct()">📥 دابەزاندن</button>
+                        <button class="btn-download-purple" onclick="previewProduct()">👁️ پێشبینین</button>
+                    </div>
+                    <div class="code-hidden">🔒 کۆد بە Base64 پارێزراوە</div>
+                    <iframe id="preview-frame" class="preview-frame"></iframe>
+                </div>
+            </div>
+
+            <div id="dev-products-area">
+                <h3 style="color:#d4af37">📦 بەرهەمەکانم</h3>
+                <div class="grid" id="dev-products"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact-page" class="page">
+        <div class="section-title">📞 پەیوەندی</div>
+        <div style="background:rgba(15,23,42,0.8);padding:25px;border-radius:14px;text-align:center;border:1px solid #2d3748">
+            <p style="color:#d4af37;font-size:18px">شادمان ڕەشید</p>
+            <div class="contact-row">
+                <div class="contact-item">📱 <a href="tel:+9647504909260">+964 750 490 9260</a></div>
+                <div class="contact-item">💚 <a href="https://wa.me/9647504909260">واتسئەپ</a></div>
+                <div class="contact-item">✈️ <a href="https://t.me/+9647504909260">تەلەگرام</a></div>
+                <div class="contact-item">🏦 FIB</div>
+                <div class="contact-item">⚡ FastPay</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="console" id="console">> پلاتفۆرمی SAS.RASHID ئامادەیە...</div>
+    <div class="footer">© 2026 SAS.RASHID</div>
+</div>
+
+<!-- ORDER MODAL -->
+<div id="order-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h3>🛒 کڕین</h3>
+        <p id="modal-product-name" style="color:#d4af37"></p>
+        <p id="modal-product-price"></p>
+        <hr style="border-color:#2d3748;margin:10px 0">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+            <a href="https://wa.me/9647504909260" style="background:#25D366;color:#fff;padding:6px 14px;border-radius:20px;text-decoration:none;font-size:12px">💚 واتسئەپ</a>
+            <a href="https://t.me/+9647504909260" style="background:#0088cc;color:#fff;padding:6px 14px;border-radius:20px;text-decoration:none;font-size:12px">✈️ تەلەگرام</a>
+            <a href="tel:+9647504909260" style="background:#d4af37;color:#0a0e27;padding:6px 14px;border-radius:20px;text-decoration:none;font-size:12px">📱 پەیوەندی</a>
+        </div>
+        <div class="form-group"><label>ناو</label><input type="text" id="order-name"></div>
+        <div class="form-group"><label>مۆبایل</label><input type="text" id="order-phone"></div>
+        <div class="form-group"><label>شوێن</label><input type="text" id="order-location"></div>
+        <div class="form-group"><label>پارەدان</label>
+            <select id="order-payment"><option>کاش</option><option>فاست‌پەی</option><option>FIB</option><option>واتسئەپ</option><option>تەلەگرام</option></select>
+        </div>
+        <button class="btn" onclick="submitOrder()">✅ ناردن</button>
+    </div>
+</div>
+
+<script>
+// ============================================================
+// هەموو کۆدی JavaScript بە کوردی (UTF-8)
+// ============================================================
+
+// ========== داتا ==========
+let products = [];
+let developers = JSON.parse(localStorage.getItem('sas_developers') || '[]');
+let orders = JSON.parse(localStorage.getItem('sas_orders') || '[]');
+let currentUser = null;
+let lastGeneratedProduct = null;
+
+const PHONE = "+9647504909260";
+const ADMIN_PASSWORD_HASH = "8d3c3f9e7a4c5b6d8e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d";
+
+// ========== بارکردنی بەرهەمە بنەکییەکان ==========
+function loadInitialProducts() {
+    const initial = [
+        { id: 1, name: "SAS.RASHID Platform", desc: "Platform for selling digital products", price: 0, icon: "💥", category: "system", status: "approved", authorName: "SAS.RASHID" },
+        { id: 2, name: "Web Template", desc: "Modern HTML/CSS template", price: 25000, icon: "🖥️", category: "template", status: "approved", authorName: "SAS.RASHID" }
+    ];
+    const saved = localStorage.getItem('sas_products');
+    if (saved) {
+        try {
+            const parsed = JSON.parse(saved);
+            products = initial.concat(parsed);
+        } catch(e) {
+            products = initial;
+        }
+    } else {
+        products = initial;
+    }
+}
+loadInitialProducts();
+
+function saveAll() {
+    const extra = products.filter(p => p.id > 10);
+    localStorage.setItem('sas_products', JSON.stringify(extra));
+    localStorage.setItem('sas_developers', JSON.stringify(developers));
+    localStorage.setItem('sas_orders', JSON.stringify(orders));
+}
+
+// ========== ئەدمین ==========
+async function showAdmin() {
+    const pwd = prompt('🔐 نهێنیوشەی بەڕێوەبردن:');
+    if (!pwd) return;
+    if ((await hashPassword(pwd)) !== ADMIN_PASSWORD_HASH) {
+        alert('❌ هەڵەیە!');
+        return;
+    }
+    
+    const totalEarnings = orders.reduce((s, o) => s + Number(o.productPrice || 0), 0);
+    const pendingProducts = products.filter(p => p.status === 'pending');
+    
+    let html = `<div style="background:#0a0e27;color:#fff;padding:20px;direction:rtl;max-width:1000px;margin:0 auto;font-family:'Segoe UI',sans-serif;">
+        <h1 style="color:#d4af37;">🔐 بەڕێوەبردن - SAS.RASHID</h1>
+        <p style="color:#94a3b8;">خاوەن: شادمان ڕەشید | 📱 ${PHONE}</p>
+        <hr style="border-color:#2d3748;margin:15px 0;">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;">
+            <div style="background:#1e293b;padding:12px;border-radius:8px;text-align:center;">
+                <h2 style="color:#d4af37;">${products.length}</h2><p style="color:#94a3b8;font-size:13px;">بەرهەم</p>
+            </div>
+            <div style="background:#1e293b;padding:12px;border-radius:8px;text-align:center;">
+                <h2 style="color:#d4af37;">${developers.length}</h2><p style="color:#94a3b8;font-size:13px;">پەرەپێدەر</p>
+            </div>
+            <div style="background:#1e293b;padding:12px;border-radius:8px;text-align:center;">
+                <h2 style="color:#d4af37;">${orders.length}</h2><p style="color:#94a3b8;font-size:13px;">داواکاری</p>
+            </div>
+            <div style="background:#1e293b;padding:12px;border-radius:8px;text-align:center;">
+                <h2 style="color:#d4af37;">${totalEarnings.toLocaleString()} IQD</h2><p style="color:#94a3b8;font-size:13px;">کۆی داهات</p>
+            </div>
+        </div>
+        <h3 style="color:#d4af37;">📋 داواکارییەکان</h3>
+        <div style="max-height:250px;overflow-y:auto;background:#0f172a;padding:10px;border-radius:8px;margin-bottom:15px;">
+            ${orders.length === 0 ? '<p style="color:#94a3b8;">هیچ داواکارییەک نییە</p>' : orders.map(o => `
+                <div style="border-bottom:1px solid #2d3748;padding:8px;display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:5px;">
+                    <div><strong>${o.customerName}</strong> - ${o.productName}</div>
+                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                        <span style="color:#d4af37;">${Number(o.productPrice).toLocaleString()} IQD</span>
+                        <span class="badge ${o.status === 'approved' ? 'badge-approved' : 'badge-pending'}">${o.status === 'approved' ? '✅ پەسەند' : '⏳ چاوەڕوان'}</span>
+                        ${o.status === 'pending' ? `
+                            <button onclick="approveOrder(${o.id})" style="background:#10b981;color:#fff;border:none;padding:4px 12px;border-radius:6px;cursor:pointer;">پەسەند</button>
+                            <button onclick="rejectOrder(${o.id})" style="background:#f87171;color:#fff;border:none;padding:4px 12px;border-radius:6px;cursor:pointer;">ڕەت</button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+        <h3 style="color:#d4af37;">📦 بەرهەمەکان (چاوەڕوان)</h3>
+        <div style="max-height:200px;overflow-y:auto;background:#0f172a;padding:10px;border-radius:8px;margin-bottom:15px;">
+            ${pendingProducts.length === 0 ? '<p style="color:#94a3b8;">هیچ بەرهەمێکی چاوەڕوان نییە</p>' : pendingProducts.map(p => `
+                <div style="border-bottom:1px solid #2d3748;padding:8px;display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:5px;">
+                    <span><strong>${p.name}</strong> - ${p.authorName}</span>
+                    <span style="color:#d4af37;">${Number(p.price).toLocaleString()} IQD</span>
+                    <div>
+                        <button onclick="approveProduct(${p.id})" style="background:#10b981;color:#fff;border:none;padding:4px 12px;border-radius:6px;cursor:pointer;">✅ پەسەند</button>
+                        <button onclick="rejectProduct(${p.id})" style="background:#f87171;color:#fff;border:none;padding:4px 12px;border-radius:6px;cursor:pointer;">❌ ڕەت</button>
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+        <h3 style="color:#d4af37;">👥 پەرەپێدەران</h3>
+        <div style="max-height:150px;overflow-y:auto;background:#0f172a;padding:10px;border-radius:8px;margin-bottom:15px;">
+            ${developers.map(d => `
+                <div style="border-bottom:1px solid #2d3748;padding:6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;">
+                    <span><strong>${d.fullname}</strong> (@${d.username})</span>
+                    <span class="badge ${d.plan === 'premium' ? 'badge-premium' : 'badge-free'}">${d.plan === 'premium' ? 'پێشکەوتوو' : 'خۆڕایی'}</span>
+                    <span style="color:${d.apiKey ? '#10b981' : '#f87171'};font-size:12px;">${d.apiKey ? '🔑' : '⚠️'}</span>
+                </div>
+            `).join('')}
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button onclick="exportData()" style="background:#d4af37;color:#0a0e27;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;">📥 دابەزاندن</button>
+            <button onclick="window.close()" style="background:#f87171;color:#fff;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;">🔒 داخستن</button>
+        </div>
+    </div>`;
+    const win = window.open('', '_blank', 'width=900,height=650,scrollbars=yes');
+    win.document.write(html);
+    win.document.close();
+}
+
+// ========== فەنکشنەکانی ئەدمین ==========
+function approveOrder(id) {
+    const o = orders.find(x => x.id === id);
+    if (!o) return;
+    o.status = 'approved';
+    const product = products.find(p => p.id === o.productId);
+    if (product) {
+        const dev = developers.find(d => d.id === product.authorId);
+        if (dev) {
+            const share = product.share || 75;
+            dev.totalEarnings = (dev.totalEarnings || 0) + (o.productPrice * share / 100);
+        }
+    }
+    saveAll();
+    alert('✅ داواکاری پەسەند کرا!');
+    showAdmin();
+}
+
+function rejectOrder(id) {
+    const o = orders.find(x => x.id === id);
+    if (o) { o.status = 'rejected'; saveAll(); alert('❌ ڕەت کرا'); showAdmin(); }
+}
+
+function approveProduct(id) {
+    const p = products.find(x => x.id === id);

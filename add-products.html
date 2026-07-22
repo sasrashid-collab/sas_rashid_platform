@@ -1,0 +1,44 @@
+<!-- لە Admin Panelـدا -->
+<div class="form-box" style="margin-bottom:30px;border:2px solid #d4af37;">
+    <h3 style="color:#d4af37;">📦 زیادکردنی بەرهەمی ئامادە (ئەدمین)</h3>
+    <p style="color:#94a3b8;font-size:14px;">ئەپ، یاری، سیستەم، یان هەر فایلێکی تر باربکە بۆ فرۆشتن</p>
+    
+    <div class="form-group">
+        <label>📝 ناوی بەرهەم</label>
+        <input type="text" id="admin-prod-name" placeholder="ناوی بەرهەمەکە">
+    </div>
+    <div class="form-group">
+        <label>📄 وەسف</label>
+        <textarea id="admin-prod-desc" placeholder="وەسفی بەرهەمەکە..." style="height:60px;"></textarea>
+    </div>
+    <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+        <div class="form-group">
+            <label>💰 نرخ (دینار)</label>
+            <input type="number" id="admin-prod-price" placeholder="٢٥٠٠٠">
+        </div>
+        <div class="form-group">
+            <label>📂 پۆل</label>
+            <select id="admin-prod-category">
+                <option value="app">ئەپ</option>
+                <option value="game">یاری</option>
+                <option value="system">سیستەم</option>
+                <option value="template">قالب</option>
+                <option value="other">تر</option>
+            </select>
+        </div>
+    </div>
+    <div class="form-group">
+        <label>🎨 ئایکۆن (ئیمۆجی)</label>
+        <input type="text" id="admin-prod-icon" placeholder="📱" value="📦">
+    </div>
+    
+    <!-- Drag & Drop Area -->
+    <div id="drop-zone" style="border:2px dashed #334155;border-radius:12px;padding:30px;text-align:center;cursor:pointer;margin-bottom:15px;transition:0.3s;">
+        <p style="font-size:40px;margin-bottom:10px;">📤</p>
+        <p style="color:#94a3b8;">فایلەکەت ڕاکێشە بۆ ئێرە یان کلیک بکە بۆ هەڵبژاردن</p>
+        <p style="color:#64748b;font-size:12px;">پشتگیری: .zip, .apk, .exe, .html, .py, .js, .php</p>
+        <input type="file" id="admin-prod-file" style="display:none;" multiple>
+    </div>
+    
+    <button class="btn" onclick="adminAddProduct()" style="background:#d4af37;color:#0a0e27;">📤 زیادکردنی بەرهەم</button>
+</div>

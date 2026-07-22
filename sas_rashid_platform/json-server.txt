@@ -1,0 +1,12 @@
+# دامەزراندن
+npm install -g json-server
+
+# دروستکردنی فایلی db.json
+{
+  "products": [],
+  "developers": [],
+  "orders": []
+}
+
+# ڕاژە کردن
+json-server --watch db.json --port 3000
